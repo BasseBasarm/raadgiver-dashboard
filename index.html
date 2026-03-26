@@ -217,7 +217,7 @@ function analyserMail(mailTekst) {
   if (/barsel|orlov|gravid|fødsel|forældreorlov|fædreorlov/i.test(tekst)) {
     result.situationer.push("barsel");
   }
-  if (/pension(?!s)|gå.*pension|stoppe.*arbejde|fratræd|efterløn|folkepension|pensionist/i.test(tekst)) {
+  if (/gå.*på.*pension|går.*på.*pension|stoppe.*arbejde|fratræd|efterløn|folkepension|pensionist|pensionering|pensionsalder|snart.*pension|nærmer.*pension|vil.*pensioneres/i.test(tekst)) {
     result.situationer.push("pensionering");
   }
   if (/skilsmisse|separation|skilt|skilles|eks-|eksmand|ekskone|bodeling/i.test(tekst)) {
@@ -245,6 +245,12 @@ function analyserMail(mailTekst) {
   }
   if (/beholde|miste|ryger|forsvinder|mister jeg/i.test(tekst)) {
     result.spørgsmål.push("Medlemmet er bekymret for at miste noget — berolig og forklar konkret.");
+  }
+  if (/hvad sker|hvad sker der|hvad sker der med|hvad betyder det for/i.test(tekst)) {
+    result.spørgsmål.push("Medlemmet spørger hvad der sker med noget konkret — forklar konsekvenserne klart.");
+  }
+  if (/\beller\b.*\?|bliver.*\beller\b/i.test(tekst)) {
+    result.spørgsmål.push("Medlemmet stiller et enten/eller-spørgsmål — giv et klart svar på begge muligheder.");
   }
 
   // ── Detekter tone/bekymring ──
@@ -365,7 +371,7 @@ function RaadgiverDashboardV2() {
               ref={textareaRef}
               value={mailTekst}
               onChange={(e) => setMailTekst(e.target.value)}
-              placeholder={"Indsæt medlemmets mail her...\n\nEksempel:\n\"Hej. Jeg er blevet fritstillet og kan se at mine forsikringer ryger 1. april. Hvad koster det at beholde dem?\n\nBastian\""}
+              placeholder={"Indsæt medlemmets mail her...\n\nEksempel:\n\"Hej. Jeg er blevet fritstillet og kan se at mine forsikringer ryger 1. april. Hvad koster det at beholde dem?\n\nKarin\""}
               style={{
                 width: "100%",
                 minHeight: 240,
